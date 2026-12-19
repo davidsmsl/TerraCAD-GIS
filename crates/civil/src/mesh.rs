@@ -113,7 +113,8 @@ fn read_stl_binary(bytes: &[u8], n: usize) -> Result<Mesh, String> {
         return Err(format!("la pieza tiene {n} triángulos; el máximo es {MAX_TRIANGLES}"));
     }
     let mut b = Builder::default();
-    for rec in bytes[84..].chunks_exact(50) {
+    let (records, _) = bytes[84..].as_chunks::<50>();
+    for rec in records {
         let f = |i: usize| f64::from(f32::from_le_bytes([rec[i], rec[i + 1], rec[i + 2], rec[i + 3]]));
         let corner = |k: usize| finite([f(12 + k * 12), f(16 + k * 12), f(20 + k * 12)]);
         b.triangle(corner(0)?, corner(1)?, corner(2)?)?;
