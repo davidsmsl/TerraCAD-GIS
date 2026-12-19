@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 
 use super::civil::{Ask, Q, on_layer};
 use super::{CommandSpec, bad, f64_or, str_param};
-use crate::{EngineError, Result, Session};
+use crate::{Result, Session};
 
 const L_PARTS: &str = "PIEZAS-3D";
 /// The most triangles one command adds.
@@ -21,6 +21,7 @@ const MAX_TRIANGLES: usize = 400_000;
 /// into several meshes of at most this many vertices and faces each.
 const MAX_PER_MESH: usize = 32_000;
 /// The largest STL or OBJ file read.
+#[cfg(not(target_arch = "wasm32"))]
 const MAX_FILE: usize = 256 * 1024 * 1024;
 
 pub fn specs() -> Vec<CommandSpec> {
@@ -47,7 +48,7 @@ const MODEL_QS: [Q; 2] = [
 
 #[cfg(not(target_arch = "wasm32"))]
 fn read_file(cmd: &str, path: &str) -> Result<Vec<u8>> {
-    crate::file_access::check_read(path).map_err(EngineError::Other)?;
+    crate::file_access::check_read(path).map_err(crate::EngineError::Other)?;
     crate::capped_read::read_capped(std::path::Path::new(path), MAX_FILE).map_err(|e| bad(cmd, format!("{path}: {e}")))
 }
 

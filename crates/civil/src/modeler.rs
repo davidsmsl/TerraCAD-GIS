@@ -13,7 +13,7 @@ use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 
-use crate::mesh::{self, Format, Mesh};
+use crate::mesh::{Format, Mesh};
 
 /// The file in the settings folder that describes the modeler.
 pub const CONFIG_FILE: &str = "modelador-externo.json";
@@ -206,7 +206,7 @@ pub fn run(m: &Modeler, script: &str) -> Result<Outcome, String> {
     }
     let bytes = std::fs::read(&out_file).map_err(|e| e.to_string())?;
     let format = m.format().ok_or("formato de salida no válido")?;
-    let mesh = mesh::read(&bytes, format)?;
+    let mesh = crate::mesh::read(&bytes, format)?;
     Ok(Outcome { mesh, report: cut(&stdout) })
 }
 
