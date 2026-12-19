@@ -97,3 +97,5 @@ Generated-in-code assets are original and have no file to list:
 | `docs/brand/terracad-gis/TerraCAD-GIS_9x16.png` | TerraCAD-GIS project (supplied by its owner) | Logo package provided by the project owner | Project brand; all rights reserved by the owner | Project mark, not open source |
 | `docs/brand/terracad-gis/isotipo.png` | TerraCAD-GIS project (supplied by its owner) | Logo package provided by the project owner | Project brand; all rights reserved by the owner | Project mark, not open source |
 | `examples/plugins/topografia-rapida.tcgplugin` | TerraCAD-GIS project | Original example plugin written for this project | MIT OR Apache-2.0 | Our own work |
+| `examples/modelador-externo/README.md` | TerraCAD-GIS project | Original guide to setting up an external 3D modeler, written for this project | MIT OR Apache-2.0 | Our own work |
+| `examples/modelador-externo/sculta.json` | TerraCAD-GIS project | Original example settings file; names the external program only, contains none of its code | MIT OR Apache-2.0 | Our own work |
