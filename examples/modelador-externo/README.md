@@ -1,0 +1,38 @@
+# Modelador 3D externo (prototipo)
+
+TerraCAD-GIS puede pedirle una pieza 3D a un **programa aparte**: le pasa un guion con las
+instrucciones de modelado, el programa escribe un archivo STL u OBJ y TerraCAD-GIS lo inserta en
+el dibujo como malla de caras (capa `PIEZAS-3D`).
+
+El modelador no se incluye ni se enlaza dentro de TerraCAD-GIS: corre como un proceso propio, así
+cada programa conserva su licencia. Hay que instalarlo por separado.
+
+## Cómo activarlo
+
+1. Instala el modelador (por ejemplo Sculta) siguiendo las instrucciones de su proyecto.
+2. Copia `sculta.json` a la carpeta de configuración de TerraCAD-GIS con el nombre
+   `modelador-externo.json`.
+3. Si el programa no está en la ruta del sistema, pon su ruta completa en `program`.
+4. En TerraCAD-GIS: menú **Civil-ING ▸ 3D Part from Script...** (comando `civil.model3d`), o
+   **Civil-ING ▸ Import 3D Mesh...** (`civil.mesh.import`) para un STL u OBJ que ya tengas.
+
+Mientras no exista `modelador-externo.json`, TerraCAD-GIS no ejecuta ningún programa. Un
+complemento (`.tcgplugin`) o un dibujo no pueden elegir qué programa se ejecuta.
+
+## El archivo
+
+| Campo | Qué es |
+|---|---|
+| `name` | Nombre que se muestra en los mensajes. |
+| `program` | El programa: ruta completa o nombre en la ruta del sistema. |
+| `args` | Los argumentos, sin intérprete de comandos. `{script}` es el archivo del guion y `{out}` el archivo que el modelador debe escribir. |
+| `output` | Formato que escribe el modelador: `stl` u `obj`. |
+| `script_extension` | Extensión del archivo del guion. |
+| `timeout_s` | Segundos antes de detener el modelador (máximo 600). |
+
+## Estado
+
+Prototipo. Los argumentos de `sculta.json` siguen la descripción pública de la línea de comandos de
+Sculta y **no se han probado** contra el programa real. Sculta recibe un guion en su propio
+lenguaje, no una descripción en palabras: el paso de "descripción → guion" (con el asistente de IA)
+queda para una siguiente versión.

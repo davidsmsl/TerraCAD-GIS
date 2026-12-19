@@ -103,12 +103,12 @@ pub fn specs() -> Vec<CommandSpec> {
 // ---------- prompts ----------
 
 /// One question of a command's prompt sequence.
-struct Q {
-    key: &'static str,
-    prompt: &'static str,
+pub(super) struct Q {
+    pub(super) key: &'static str,
+    pub(super) prompt: &'static str,
     /// The answer when the user just presses Enter; `None` makes the question required.
-    default: Option<&'static str>,
-    number: bool,
+    pub(super) default: Option<&'static str>,
+    pub(super) number: bool,
 }
 
 const IMPORT_QS: [Q; 2] = [
@@ -169,7 +169,7 @@ const PROFILE_QS: [Q; 2] = [
 
 /// Asks each question in turn and then runs the command with the answers. The axis commands use
 /// the current selection, so select the polyline first.
-struct Ask {
+pub(super) struct Ask {
     cmd: &'static str,
     name: &'static str,
     qs: &'static [Q],
@@ -178,7 +178,7 @@ struct Ask {
 }
 
 impl Ask {
-    fn new(cmd: &'static str, name: &'static str, qs: &'static [Q]) -> Self {
+    pub(super) fn new(cmd: &'static str, name: &'static str, qs: &'static [Q]) -> Self {
         Ask { cmd, name, qs, at: 0, params: serde_json::Map::new() }
     }
 

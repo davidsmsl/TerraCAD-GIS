@@ -20,6 +20,7 @@ pub const FILES: &[&str] = &[
     "civil.points.radiate",
     "civil.earthwork",
     "civil.points.import",
+    "civil.mesh.import",
     "civil.text.export",
     "civil.text.import",
     "audit",
@@ -72,6 +73,7 @@ pub const FILES: &[&str] = &[
 pub const REFUSED: &[(&str, &str)] = &[
     ("drawingrecovery", "it works on the autosave folder (SAVEFILEPATH), which is the server's own"),
     ("blocklibraries", "it keeps its list of libraries in the settings folder, which is the server's own"),
+    ("civil.model3d", "it runs the external modeler set up in the settings folder, a program of its own that works outside the roots"),
 ];
 
 /// Commands that touch no file.

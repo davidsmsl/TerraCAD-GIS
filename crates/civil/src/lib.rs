@@ -10,6 +10,8 @@
 //! - [`contour`]: contour polylines at a chosen interval.
 //! - [`alignment`]: a road or channel axis with stations, and the ground profile along it.
 //! - [`ai`]: the client for the AI assistant (Anthropic and Gemini).
+//! - [`mesh`] and [`modeler`]: triangle meshes from STL/OBJ files, and an external 3D modeler run as a
+//!   separate program that writes them.
 //!
 //! The module is original work, written from the public description of the surveying tasks (point
 //! files, triangulation, contouring, stationing); it does not use any other product's code.
@@ -18,6 +20,8 @@ pub mod ai;
 pub mod alignment;
 pub mod contour;
 pub mod earthwork;
+pub mod mesh;
+pub mod modeler;
 pub mod parcel;
 pub mod platform;
 pub mod plugins;
