@@ -32,3 +32,7 @@ jobs:
       app-dir: CADCraft
       install-relative-path: Programs/ArtCraft/CADCraft
       install-scope: perUser
+      # The MSI installs TerraCAD-GIS.exe and TerraCAD-GIS-cli.exe (packaging/windows/cadcraft.wxs),
+      # not the <app-name>.exe default.
+      main-binary: TerraCAD-GIS.exe
+      cli-binary: TerraCAD-GIS-cli.exe
