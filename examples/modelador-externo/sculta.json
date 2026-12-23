@@ -1,8 +1,8 @@
 {
   "name": "Sculta",
   "program": "sculta",
-  "args": ["eval", "{script}", "--strict", "--out", "{out}"],
+  "args": ["eval", "--scene", "--out", "{out}", "{script}"],
   "output": "stl",
-  "script_extension": "txt",
+  "script_extension": "sculta",
   "timeout_s": 60
 }

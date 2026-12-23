@@ -32,7 +32,13 @@ complemento (`.tcgplugin`) o un dibujo no pueden elegir qué programa se ejecuta
 
 ## Estado
 
-Prototipo. Los argumentos de `sculta.json` siguen la descripción pública de la línea de comandos de
-Sculta y **no se han probado** contra el programa real. Sculta recibe un guion en su propio
-lenguaje, no una descripción en palabras: el paso de "descripción → guion" (con el asistente de IA)
-queda para una siguiente versión.
+Prototipo. Probado el 23 de diciembre de 2026 con Sculta 0.4.7 (paquete `sculta-3d` de npm):
+una placa con un agujero y un engranaje llegaron al dibujo como mallas de caras con sus
+medidas, y un guion con un error devolvió el mensaje de Sculta.
+
+Con el paquete de npm, `program` es la ruta del ejecutable `sculta` que instala npm (en Windows,
+`sculta.cmd`). `--scene` hace que Sculta escriba todas las piezas del guion, no solo la última.
+
+Sculta recibe un guion en su propio lenguaje (`sculta spec` lo describe), no una descripción en
+palabras: el paso de "descripción → guion" (con el asistente de IA) queda para una siguiente
+versión.
