@@ -11,7 +11,8 @@ cada programa conserva su licencia. Hay que instalarlo por separado.
 
 1. Instala el modelador (por ejemplo Sculta) siguiendo las instrucciones de su proyecto.
 2. Copia `sculta.json` a la carpeta de configuración de TerraCAD-GIS con el nombre
-   `modelador-externo.json`.
+   `modelador-externo.json`. Esa carpeta es `%APPDATA%\CADCraft` en Windows,
+   `~/Library/Application Support/CADCraft` en macOS y `~/.config/cadcraft` en Linux.
 3. Si el programa no está en la ruta del sistema, pon su ruta completa en `program`.
 4. En TerraCAD-GIS: menú **Civil-ING ▸ 3D Part from Script...** (comando `civil.model3d`), o
    **Civil-ING ▸ Import 3D Mesh...** (`civil.mesh.import`) para un STL u OBJ que ya tengas.
