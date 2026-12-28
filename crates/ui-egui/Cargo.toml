@@ -42,7 +42,7 @@ craft-ui = { workspace = true, features = ["native-windows"] }
 # production too; the tests exercise the same installed chain as the app.
 egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
 # Validates the canvas WGSL and its GLSL ES 3.0 (WebGL2) translation in tests (same naga wgpu uses).
-naga = { version = "30", features = ["wgsl-in", "glsl-out"] }
+naga = { version = "31", features = ["wgsl-in", "glsl-out"] }
 
 [build-dependencies]
 serde_json = { workspace = true }
